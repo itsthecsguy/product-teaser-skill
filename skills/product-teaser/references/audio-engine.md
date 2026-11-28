@@ -29,11 +29,14 @@ Use a deterministic 32-bit LCG PRNG (`seed = 0x517cc1b7`) so repeated builds pro
 
 ## 3. UI Micro-SFX Design Rules
 
-Sync every visual interaction within `±20 ms` of its DOM trigger:
-- **Typing bursts (`triggerKeyClick`):** Pan smoothly L→R (`-0.35 → +0.35`) across keystrokes with slight pitch cycling (`0.94..1.06×`) using dual decaying wood+thock sines plus a `1.4 ms` noise puff.
-- **Pop-in UI cascades (`triggerUiPop`):** Ascending major pentatonic pitch sweep (`[72, 74, 76, 79, 81]` MIDI = `C5, D5, E5, G5, A5`) matching nav role or tile stagger timestamps (`+95–140 ms` steps).
-- **Button clicks (`Send ↑`, `Switch model`, `Post to thread`, `Copy link`):** Crisp pitch-enveloped `triggerUiPop`, layered with a warm Rhodes/chime accent on milestone confirmations (`Copy link` click, `Switch model`).
+Sync every visual interaction within `±20 ms` of its DOM trigger—and **practice restraint so emphasis sounds are earned**:
+- **Never click-spam transitions:** Do not fire the same click/pop on every slide cut, metric card, or brand tile. Let the musical groove carry transitions; reserve crisp mechanical ticks exclusively for physically motivated moments (e.g., live typing or a signature closing brand mark animation).
+- **Typing bursts (`triggerKeyClick`):** Pan smoothly L→R (`-0.35 → +0.35`) across keystrokes with slight pitch cycling (`0.94..1.06×`) using dual decaying wood+thock sines plus a `1.4 ms` noise puff, capped with a slightly lower-pitched `Enter` thock when executing a command.
+- **Pop-in UI cascades (`triggerUiPop`):** When used for subtle musical cascades (not sharp clicks), sweep an ascending pentatonic marimba/glass motif (`[72, 74, 76, 79, 81]` MIDI = `C5, D5, E5, G5, A5`) matching stagger timestamps (`+85–140 ms` steps).
+- **Button clicks (`Send ↑`, `Switch model`, `Post to thread`, `Copy link`):** Crisp pitch-enveloped `triggerUiPop`, layered with a warm Rhodes/chime accent on milestone confirmations (`Copy link` click, `Switch model`, `Setup complete`).
 - **Intertitle breaths (`triggerAirBreath`):** Sine-windowed filtered white noise (`260 Hz → 2.0 kHz → 260 Hz` cutoff arc over `0.38–0.45s`) placed right before editorial card cuts.
+
+> **Optional Python DSP engine:** Node (`audio_engine_template.mjs`) is the zero-dependency default. For tracks needing convolutional stereo hall IRs (`scipy.signal.fftconvolve`) or block-processed time-varying resonant filters (`scipy.signal.sosfilt`), `uv run --with numpy --with scipy python3 build_audio.py` runs cleanly in seconds without polluting project dependencies.
 
 ---
 
@@ -61,7 +64,16 @@ Run after building `mix.wav` **and** after final `.mp4` render:
 TMPDIR=/tmp npx --yes hyperframes@0.9.97 audio output.mp4 --json
 ```
 Confirm:
-- `loudness.lufsIntegrated`: **`~ -17.5 LUFS`** (`-18.5` to `-16.5` sweet spot)
-- `loudness.truePeakDb`: **`<= -1.0 dBTP`** (typically `-1.7 dBTP`)
+- `loudness.lufsIntegrated`: **`~ -17.5 LUFS`** (`-18.5` to `-16.5` for quiet architectural SaaS; `-14.0 LUFS` for punchier social-feed cuts)
+- `loudness.lra` (Loudness Range): **`~ 5–7 LU`** so intros breathe and main grooves lift noticeably (avoid flat `<= 3.5 LU` mixes)
+- `loudness.truePeakDb`: **`<= -1.0 dBTP`** (typically `-1.7` to `-1.0 dBTP`)
 - `loudness.clipping.count`: **`0`**
 - `warnings`: **`[]`**
+
+### Fast Audio-Only Iteration (`-c:v copy`)
+When iterating solely on the soundtrack after visuals are locked, remux in `< 1 s` with zero video quality loss instead of re-rendering Chromium frames:
+```bash
+ffmpeg -y -v error -i teaser.mp4 -i assets/mix.wav \
+  -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart \
+  teaser-remux.mp4
+```

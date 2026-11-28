@@ -65,6 +65,13 @@ Two mandatory CSS/math rules:
    $$\text{screenY} = O_y + t_y + (p_y - O_y) \cdot s_c$$
    Then set cursor transform coordinates to `(screenX - 9, screenY - 6)`. **Always inspect the exact click timestamp with `hyperframes snapshot --at ...`**—never guess vertical coordinates from memory.
 
-### Canvas Multi-Cursor Placement
+### CLI Continuous Macro-to-Wide Camera Pattern
+For terminal-native tools, tell the entire multi-command workflow (e.g., `lint` → `setup` → `try`) continuously inside **one** macOS terminal window using focal-point virtual camera math (`tx = 960 - fx * scale`, `ty = 540 - fy * scale`):
+1. **Macro typing (`scale ~ 2.0×`):** Lock focal point `(fx, fy)` right on the top-left prompt as the opening command types live.
+2. **Wide reveal (`scale 1.0×`):** Pull smoothly back (`easeInOutCubic` over `~1.0 s`) to `(960, 540)` as real CLI output streams line by line and a floating white callout pill enters outside the window edge.
+3. **Diagnostic / enforcement punch-in (`scale ~ 1.38–1.42×`):** Push smoothly onto the key highlighted output block (`deny` / `warning[W102]`), then relax back to `~1.03×` as the passing recovery command and final confirmation pill appear.
+
+### Canvas Multi-Cursor & Closing SVG Mark Placement
 - Place typing cursors (e.g., `Writer`) at the **bottom-right edge** of the active selection frame so they never cross or mask the live typed string.
 - Place ambient collaborator cursors (`Designer`, `Mara`) in open margins outside sticky notes and headings—verify at the full pullback timestamp (`e.g. 25.2s`) that zero cursor pills cover sticky titles like `Palette`.
+- **Custom SVG brand marks inside end-card badges:** Inspect the closing hold snapshot closely to confirm concentric pivot transforms and optical `viewBox` centering—watch for leftover `translate()` offsets when moving multi-part animated SVG icons into compact square or squircle badges.

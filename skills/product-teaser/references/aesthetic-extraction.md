@@ -40,17 +40,32 @@ Inspect the target repo's token files (e.g., `tokens.css`, `base.css`, Tailwind 
 
 ---
 
-## Step 2: Live App Verification via Screenshots
+## Step 2: Live App Verification via Screenshots (or CLI Capture)
 
+### Web / GUI Apps
 Run [../scripts/capture_app.mjs](../scripts/capture_app.mjs) against the live dev/prod server, inspect every captured `.png` directly, and match:
 - Top bar breadcrumb density and pane proportions (e.g., nav rail `350px`, linear chat `600px`, stage preview `1fr`).
 - Real onboarding/share dialogs (URL boxes, interface badges, color swatches, footer spacing).
 - Linear chat formatting (e.g., borderless rows rather than speech bubbles when the real app is borderless).
 
+### CLI & Terminal-Native Products
+When the product has no GUI (CLI, compiler, linter, hook runner):
+- **Stage inside a realistic generic macOS terminal (e.g., Ghostty):** Render authentic macOS traffic lights (`#FF5F56`, `#FFBD2E`, `#27C93F`), the real official Ghostty SVG icon + `~/repo — ghostty` centered in the titlebar, multi-layered floating elevation shadow over a clean luminous studio backdrop, authentic zsh prompt, and blinking bar cursor.
+- **Use 100% verbatim CLI output:** Run the real release binary against a realistic temp demo repo first and copy its exact output (flags, diagnostic codes like `warning[W102]`, line numbers, summaries) into the terminal panes—never paraphrase or invent commands.
+- **Keep callout pills outside the camera transform:** Mount floating confirmation/telemetry pills (`✓ 6 rules compiled · 37 fixtures passed`) as siblings outside the scaled `#terminal-stage` wrapper so they stay razor-sharp during macro zooms.
+
+### Reference Video Analysis (When Inspiration Links Are Provided)
+If the user links reference promos (e.g., X/Twitter posts), inspect them before writing `SPEC.md`:
+- Fetch direct MP4 metadata (e.g., `api.fxtwitter.com` or `yt-dlp`), extract a `4×3` / `4×4` keyframe contact sheet (`ffmpeg -vf "fps=1/2.5,scale=640:-1,tile=4x3"`) and stereo `.wav`, and inspect both visually and aurally to anchor palette, framing, pacing, and musical style.
+
 ---
 
-## Step 3: Icon, Vector & Margin Hygiene
+## Step 3: Icon, Vector, Brand Wall & Margin Hygiene
 
 - **No raw Unicode emojis in chrome:** Never write `📎` or `⏱` in UI toolbars; inline crisp monochrome Lucide-style `<svg>` icons (`stroke="currentColor"`, `stroke-width="1.8"`).
+- **Official third-party brand walls (logos, fills, and fonts):**
+  - Fetch real official vector SVGs rather than hand-drawing approximations: `@lobehub/icons-static-svg` on `unpkg.com` for native multi-color AI/developer logos, and `simple-icons` on `cdn.jsdelivr.net` for standard marks (Ghostty, Git, GitHub, etc.).
+  - Match **light-mode vs. dark-mode fills**: monochrome `fill="currentColor"` SVGs (OpenAI, Cursor, Copilot, opencode, GitHub) must switch to crisp dark ink (`#0D0D0D` / `#18181B`) on light studio tiles, while native multi-color SVGs (Claude, Antigravity, Gemini, Amp, Windsurf) retain their native colors/gradients.
+  - Pair each third-party tile with its authentic brand typeface (HyperFrames automatically fetches and deterministically injects Google Fonts linked via `<link rel="stylesheet">`).
 - **Sharp pixel glyphs & QR codes:** Render bitmap brand marks (`<rect rx="0.14">`) and deterministic `15×15` SVG QR matrices (`shape-rendering="crispEdges"`) in SVG rather than blurry PNGs.
 - **No accidental edge cropping on spatial collages:** Place corner UI cards inset cleanly inside margins (e.g. `left/right: 56px; top/bottom: 48px; width: 390–410px`) rather than negative offsets (`left: -30px`), so icons and first letters (`"Developer"`, `"Fixed"`) are never sliced off at `t=0`.
